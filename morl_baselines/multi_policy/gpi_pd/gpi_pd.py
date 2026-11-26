@@ -858,6 +858,7 @@ class GPIPD(MOPolicy, MOAgent):
         eval_mo_freq: int = 10000,
         checkpoints: bool = True,
         save_freq: int = 10000,
+        gpi_eval_once: bool = False,
     ):
         """Train agent.
 
@@ -875,6 +876,7 @@ class GPIPD(MOPolicy, MOAgent):
             eval_mo_freq (int): Number of timesteps between multi-objective evaluations.
             checkpoints (bool): Whether to save checkpoints.
             save_freq (int): Number of timesteps between checkpoints.
+            gpi_eval_once (bool): GPI-LS only. Evaluate the GPI set once per iteration.
         """
         run_id = secrets.token_urlsafe(4)[:6]
         total_timesteps = int(total_timesteps)
@@ -892,6 +894,7 @@ class GPIPD(MOPolicy, MOAgent):
                     "eval_freq": eval_freq,
                     "eval_mo_freq": eval_mo_freq,
                     "run_id": run_id,
+                    "gpi_eval_once": gpi_eval_once,
                 }
             )
         max_iter = total_timesteps // timesteps_per_iter
@@ -909,7 +912,7 @@ class GPIPD(MOPolicy, MOAgent):
                     use_gpi = self.use_gpi
                     self.use_gpi = True
                     w = linear_support.next_weight(
-                        algo="gpi-ls", gpi_agent=self, env=eval_env, rep_eval=num_eval_episodes_for_front
+                        algo="gpi-ls", gpi_agent=self, env=eval_env, rep_eval=num_eval_episodes_for_front, gpi_eval_once=gpi_eval_once
                     )
                     self.use_gpi = use_gpi
                 else:

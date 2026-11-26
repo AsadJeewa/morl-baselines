@@ -35,6 +35,7 @@ def main(
     epsilon_decay_fraction: float = 1.0,
     homotopy_decay_fraction: float = 1.0,  # assumption: lambda rises 0 -> 1 over the whole run (linear here)
     num_eval_weights_for_front: int = 200,
+    num_eval_episodes_for_front: int = 1,
     eval_freq: int = 1000,
 ):
     log = str(log).lower() == "true"
@@ -85,6 +86,7 @@ def main(
         ref_point=np.zeros(env.unwrapped.reward_dim),
         known_pareto_front=env.unwrapped.pareto_front(gamma=0.99),
         num_eval_weights_for_front=num_eval_weights_for_front,
+        num_eval_episodes_for_front=num_eval_episodes_for_front,
         eval_freq=eval_freq,
         checkpoints=True,
         save_freq=10000,

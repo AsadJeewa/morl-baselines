@@ -64,7 +64,7 @@ class LinearSupport:
             self.queue.append((float("inf"), w))
 
     def next_weight(
-        self, algo: str = "ols", gpi_agent: Optional[MOPolicy] = None, env: Optional[Env] = None, rep_eval: int = 1
+        self, algo: str = "ols", gpi_agent: Optional[MOPolicy] = None, env: Optional[Env] = None, rep_eval: int = 1, gpi_eval_once: bool = False
     ) -> np.ndarray:
         """Returns the next weight vector with highest priority.
 
@@ -73,7 +73,7 @@ class LinearSupport:
             gpi_agent (Optional[MOPolicy]): Agent to use for GPI-LS.
             env (Optional[Env]): Environment to use for GPI-LS.
             rep_eval (int): Number of times to evaluate the agent in GPI-LS.
-
+            gpi_eval_once (bool): GPI-LS only. Evaluate the GPI set once per call, not once per corner weight. Same result if evaluation is deterministic. Defaults to False.
         Returns:
             np.ndarray: Next weight vector
         """
@@ -83,6 +83,11 @@ class LinearSupport:
                 print("W_corner:", W_corner, "W_corner size:", len(W_corner))
 
             self.queue = []
+            eval_once = algo == "gpi-ls" and gpi_eval_once
+            if eval_once:
+                if gpi_agent is None:
+                    raise ValueError("GPI-LS requires passing a GPI agent.")
+                shared_expanded_set = [policy_evaluation_mo(gpi_agent, env, w_c, rep=rep_eval)[3] for w_c in W_corner]
             for wc in W_corner:
                 if algo == "ols":
                     priority = self.ols_priority(wc)
@@ -90,7 +95,7 @@ class LinearSupport:
                 elif algo == "gpi-ls":
                     if gpi_agent is None:
                         raise ValueError("GPI-LS requires passing a GPI agent.")
-                    gpi_expanded_set = [policy_evaluation_mo(gpi_agent, env, wc, rep=rep_eval)[3] for wc in W_corner]
+                    gpi_expanded_set = shared_expanded_set if eval_once else [policy_evaluation_mo(gpi_agent, env, wc, rep=rep_eval)[3] for wc in W_corner]
                     priority = self.gpi_ls_priority(wc, gpi_expanded_set)
 
                 if self.epsilon is None or priority >= self.epsilon:
