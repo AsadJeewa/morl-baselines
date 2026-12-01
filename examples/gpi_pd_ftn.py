@@ -23,13 +23,13 @@ def main(
     seed: int = 0,
     exp_notes: str = "",
     depth: int = 6,
-    learning_rate: float = 3e-4,
+    learning_rate: float = 1e-4,
     batch_size: int = 256,
-    gradient_updates: int = 20,
+    gradient_updates: int = 4,
     initial_epsilon: float = 1.0,
     final_epsilon: float = 0.05,
     epsilon_decay_steps: int = 50000,
-    buffer_size: int = int(1e5),             # assumption
+    buffer_size: int = int(3e5),             # assumption
     learning_starts: int = 1000,             # assumption
     target_net_update_freq: int = 100,       # assumption (hard copy: tau = 1)
     num_eval_weights_for_front: int = 200,
@@ -69,7 +69,7 @@ def main(
         dyna=False,                          # GPI-LS is model-free
         gradient_updates=gradient_updates,
         target_net_update_freq=target_net_update_freq,
-        tau=1.0,
+        tau=0.01,
         drop_rate=0.01,
         layer_norm=True,
         log=log,
