@@ -16,7 +16,7 @@ from mo_gymnasium.wrappers import MORecordEpisodeStatistics
 
 def main(
     algo: str = "gpi-ls",
-    total_timesteps: int = 300000,
+    total_timesteps: int = 150000,
     timesteps_per_iter: int = 2000,
     wandb_mode: str = "online",
     log: bool = True,
@@ -35,6 +35,7 @@ def main(
     num_eval_weights_for_front: int = 200,
     num_eval_episodes_for_front: int = 1,    # FTN is deterministic, so 1 episode per policy evaluation is enough
     eval_freq: int = 5000,
+    eval_mo_freq=2000,
     gpi_eval_once: bool = False,
 ):
     log = str(log).lower() == "true"
@@ -87,6 +88,7 @@ def main(
         num_eval_weights_for_front=num_eval_weights_for_front,
         num_eval_episodes_for_front=num_eval_episodes_for_front,
         eval_freq=eval_freq,
+        eval_mo_freq=eval_mo_freq,
         weight_selection_algo=algo,
         timesteps_per_iter=timesteps_per_iter,
         checkpoints=True,
