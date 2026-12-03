@@ -172,7 +172,8 @@ class LinearSupport:
             print(f"Adding value: {value} to CCS.")
 
         self.iteration += 1
-        self.visited_weights.append(w)
+        if not any(np.array_equal(w, v) for v in self.visited_weights):
+           self.visited_weights.append(w)
 
         if self.is_dominated(value):
             if self.verbose:
