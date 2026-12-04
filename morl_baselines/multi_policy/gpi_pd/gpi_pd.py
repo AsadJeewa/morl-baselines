@@ -358,6 +358,7 @@ class GPIPD(MOPolicy, MOAgent):
             "per": self.per,
             "layer_norm": self.layer_norm,
             "drop_rate": self.drop_rate,
+            "gamma": self.gamma
         }
         saved_params["seed"] = self.seed
         th.save(saved_params, save_dir + "/" + filename + ".tar")
